@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Surprise 💖</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:black;
+    color:white;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* START SCREEN */
+
+.startScreen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+button{
+    padding:20px 40px;
+    font-size:24px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff4b7d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* VIDEO */
+
+.video-wrapper{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    background:black;
+    display:none;
+}
+
+video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+/* END MESSAGE */
+
+.endScreen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    animation:fadeIn 2s;
+}
+
+.endScreen h1{
+    font-size:50px;
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* HEARTS */
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:30px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+
+<div class="startScreen" id="startScreen">
+<h1>Hey Sister 💖</h1>
+<p>I made something special for you</p>
+<button onclick="startVideo()">Click for Surprise ✨</button>
+</div>
+
+<!-- VIDEO -->
+
+<div class="video-wrapper" id="videoWrapper">
+<video id="video" autoplay controls>
+<source src="US4.mp4" type="video/mp4">
+</video>
+</div>
+
+<!-- END ANIMATION -->
+
+<div class="endScreen" id="endScreen">
+<h1>Love You KUNJI 💖</h1>
+<p>You are the best!</p>
+</div>
+
+<script>
+
+function startVideo(){
+
+document.getElementById("startScreen").style.display="none";
+document.getElementById("videoWrapper").style.display="block";
+
+const video=document.getElementById("video");
+
+video.onended=function(){
+showEnd();
+};
+
+}
+
+function showEnd(){
+
+document.getElementById("videoWrapper").style.display="none";
+const end=document.getElementById("endScreen");
+end.style.display="flex";
+
+setInterval(createHearts,300);
+
+}
+
+function createHearts(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
